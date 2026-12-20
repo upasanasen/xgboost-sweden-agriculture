@@ -955,6 +955,10 @@ def main() -> None:
         },
     }
     (OUT / "headline_metrics.json").write_text(json.dumps(headline, indent=2, ensure_ascii=False))
+    log("original Sweden DONE")
+    from pipeline_upgrade import run_upgrade
+
+    run_upgrade()
     log("DONE")
 
 

@@ -1,62 +1,91 @@
-# Swedish cereal yields from official data
+# Nordic crop yields from official data
 
-County-level forecasts for winter wheat, spring barley and oats using Statistics Sweden harvest records and SMHI weather. Every number below comes from `outputs/model_comparison.csv`, `outputs/drought_2018_summary.csv` and `outputs/forecast_2050_summary.csv` after the real-data pipeline run.
+County and regional forecasts for Sweden and Denmark. Every number below comes from the pipeline outputs after the real-data run: `outputs/sweden_original_model_comparison.csv`, `outputs/model_comparison.csv`, `outputs/drought_2018_ablation.csv`, `outputs/drought_2018_summary.csv`, `outputs/quantile_interval_coverage.csv` and `outputs/forecast_2050_summary.csv`.
 
 **Shareable case study:** [outputs/case_study.pdf](outputs/case_study.pdf) · [outputs/case_study.html](outputs/case_study.html)
 
-![2018 drought backtest](outputs/figures/drought_2018_compact.png)
+![2018 drought upgrade](outputs/figures/drought_2018_upgrade.png)
 
 ## What this repository does
 
-- Fetches official hectare yields (`kg/ha`) for 1965–2025 from SCB table `SkordarL2`.
-- Fetches SMHI monthly and daily temperature and precipitation, aggregates them to counties, and documents ERA5-Land gap fills.
-- Aligns each harvest year to the crop’s growing season.
-- Trains through 2004 and tests on 2005–2025. No random year splits.
-- Benchmarks Ridge, Random Forest and regularized XGBoost against county mean, last-5-year mean and linear trend.
-- Backtests the 2018 drought, explains weather drivers with SHAP, and issues 2050s climate-only forecasts under SMHI RCP4.5 and RCP8.5.
+- Reproduces the original Swedish winter wheat, spring barley and oats models on SCB `SkordarL2` yields and SMHI weather.
+- Adds ERA5-Land soil moisture, a training-standardised SPEI-3 water-balance index, crop-calendar flowering heat and dry-spell windows, and SoilGrids clay and organic carbon.
+- Adds Swedish winter rape, table potatoes and sugar beet only in counties where SCB records cultivation.
+- Fits XGBoost quantile models at the 10th, 50th and 90th percentiles for tail shocks.
+- Adds Statistics Denmark regional yields and DMI quality-controlled daily weather.
+- Keeps strict out-of-time validation. Sweden: train ≤ 2004, test 2005–2025. Denmark: train ≤ 2016, test 2017–2025, because regional Danish harvests begin in 2006.
 
-Streamlit is intentionally not included.
+Streamlit and the CSRD/TCFD financial layer are not included.
 
 ## Data provenance
 
 | Item | Source |
 |---|---|
-| Yields | [SCB SkordarL2](https://api.scb.se/OV0104/v1/doris/en/ssd/START/JO/JO0601/SkordarL2); Jordbruksverket `JO0601J01` is the documented fallback |
-| Weather observations | [SMHI metobs API](https://opendata-download-metobs.smhi.se/api/version/1.0.json): monthly temperature (22), monthly precipitation (23), daily temperature (2), daily precipitation (5) |
-| Gap fill | ERA5 / ERA5-Land via [Open-Meteo archive](https://archive-api.open-meteo.com/v1/archive), used only where station history is thin |
-| 2050s climate | [SMHI Climate Change Scenario Tool](https://www.smhi.se/en/climate/tools-and-inspiration/climate-change-scenario/climate-change-scenario-tool) county ensembles for RCP4.5 and RCP8.5, 2041–2070, with 10th–90th percentile spread |
+| Swedish yields | [SCB SkordarL2](https://api.scb.se/OV0104/v1/doris/en/ssd/START/JO/JO0601/SkordarL2). Crops: winter wheat `10`, spring barley `45`, oats `50`, table potatoes `150`, sugar beet `170`, winter rape `180` |
+| Swedish weather | [SMHI metobs](https://opendata-download-metobs.smhi.se/api/version/1.0.json) parameters 22, 23, 2 and 5 |
+| Swedish weather gap fill | ERA5 / ERA5-Land via [Open-Meteo archive](https://archive-api.open-meteo.com/v1/archive), only where station history is thin |
+| Soil moisture | ERA5-Land daily volumetric soil water, 0–7 cm and 7–28 cm, Open-Meteo archive |
+| Soil context | [ISRIC SoilGrids 2.0](https://rest.isric.org/soilgrids/v2.0/properties/query) clay, sand, silt and SOC, 0–15 cm. Citation: Poggio et al. 2021, *SOIL*, https://doi.org/10.5194/soil-7-217-2021. LUCAS topsoil files require ESDAC registration and were not downloaded |
+| Danish yields | Statistics Denmark StatBank [HST77](https://api.statbank.dk/v1/tableinfo/HST77) 2006–2024, [HST88](https://api.statbank.dk/v1/tableinfo/HST88) 2025 cereals and rapeseed, [GROV88](https://api.statbank.dk/v1/tableinfo/GROV88) 2025 potatoes and sugar beet |
+| Danish weather | [DMI climateData stationValue](https://opendataapi.dmi.dk/v2/climateData/collections/stationValue/items) daily `mean_temp` and `acc_precip` |
+| 2050s climate | [SMHI Climate Change Scenario Tool](https://www.smhi.se/en/climate/tools-and-inspiration/climate-change-scenario/climate-change-scenario-tool) RCP4.5 and RCP8.5, Sweden only |
 
-Units are explicit: yield `kg/ha`, temperature `°C`, precipitation `mm`.
+Units: yield `kg/ha`, temperature `°C`, precipitation `mm`, soil moisture `m³/m³`. Danish yields are published in `hkg/ha` and converted by multiplying by 100.
 
-### County harmonization
+### Swedish county harmonization
 
-Sweden’s 21 modern counties are the modelling geography.
+Sweden’s 21 modern counties remain the modelling geography.
 
 - Through 1996, Skåne is the production-weighted merge of former Kristianstad and Malmöhus.
 - Through 1997, Västra Götaland is the production-weighted merge of former Göteborg och Bohus, Älvsborg and Skaraborg.
-- Production-weighted yield = `1000 * sum(production_tonnes) / sum(area_ha)`, with `area_ha = 1000 * production_tonnes / yield_kg_ha`.
-- Official missing values stay missing. Winter wheat is absent from Västernorrland, Jämtland, Västerbotten and Norrbotten in the official series and is never imputed.
-- Five harvest records with SCB yield standard error ≥ 15% are flagged and excluded from model fitting. Early years often have no published standard error; those rows are kept and flagged `se_unavailable`.
+- Official missing values stay missing. Crops are never imputed into counties with no SCB harvest.
+- The original three-cereal harmonized file still has 3,264 county × crop × year yields and a 3,257-row model frame.
+- Extra SCB crops add 1,605 official county-year yields. Modelling keeps a county-crop series only when at least 8 official years exist. Sugar beet is modelled in Blekinge, Gotland, Halland, Kalmar and Skåne. Winter rape is modelled in 13 counties. Table potatoes appear in all 21 counties in the official series, but several northern and inland series end before 2005.
 
-The harmonized file has 3,264 county × crop × year yields. After growing-season climate matching, the model frame has 3,257 rows.
+Starch potatoes (`160`) are a separate SCB crop and are not mixed into the table-potato series.
 
-### Growing-season alignment
+### Danish geography and coverage
 
-- Winter wheat, harvest year `t`: autumn Sep–Nov of `t-1`, winter Dec `t-1`–Feb `t`, spring/summer Mar–Aug of `t`.
-- Spring barley and oats, harvest year `t`: Apr–Aug of `t`.
+The Danish model uses the eight non-overlapping agricultural areas in HST77/HST88/GROV88: Copenhagen/North Zealand, Bornholm, Region Sjælland, Funen, South Jutland, East Jutland, West Jutland and North Jutland. Parent regions that are split into provinces are not modelled a second time.
 
-## Validation design
+Coverage differences versus Sweden:
 
-- Train: 1965–2004
-- Test: 2005–2025
-- Hyperparameters: expanding-window checks inside the training period (validate 1995–1999 and 2000–2004)
-- Technology context: county last-five-year mean yield from harvests strictly before year `t`
-- Weather features: May–July and spring precipitation anomalies, heat-stress days (daily mean > 20 °C), dry-spell anomalies, GDD > 5 °C, and winter temperature for winter wheat
-- Climate anomalies are measured against each county’s training-period climate
+- Regional Danish harvests start in 2006. There is no official regional series for 1965–2005 in the current StatBank tables.
+- HST77 oats are “Oats, mixed grains and other grains”. HST88 2025 oats are “Oats”.
+- HST77 winter rape ends in 2014. Later tables publish rapeseed total only, so Denmark is modelled on rapeseed total.
+- HST88 lists 2026, but regional 2026 yields were `..` at fetch time and are excluded.
+- Sugar beet is kept only where DST reports positive area or production. Zero area and zero production are treated as no cultivation, including years when DST printed a zero yield.
+- DMI daily climate data are quality-controlled. Eight region-days on 2005-01-01 were missing and were left missing; they fall outside the modelled growing seasons.
+- No Danish official 2050 county/region RCP ensemble equivalent to the SMHI tool was retrieved, so 2050s scenarios remain Sweden-only.
 
-## Out-of-time test results, 2005–2025
+## Methods
 
-MAE is in `kg/ha`. MAE % uses the crop’s 2005–2025 mean yield. Values are rounded from `outputs/model_comparison.csv`.
+### Growing seasons and flowering windows
+
+Calendar windows are crop calendars, not field-observed phenology.
+
+- Winter wheat and winter rape: autumn Sep–Nov of `t-1`, winter Dec `t-1`–Feb `t`, spring/summer from March of `t`.
+- Spring barley and oats: Apr–Aug of `t`.
+- Table potatoes: May–Sep of `t`.
+- Sugar beet: Apr–Oct of `t`.
+- Flowering / mid-season stress windows: winter rape May; winter wheat June; spring barley 20 Jun–20 Jul; oats 25 Jun–25 Jul; potatoes July; sugar beet July–August.
+
+### Drought features
+
+- ERA5-Land 7–28 cm soil moisture averaged over the flowering window and the growing season.
+- SPEI-3 computed as a Thornthwaite precipitation-minus-PET water-balance z-score, standardised on the training period. This is a documented SPEI-style index, not the Vicente-Serrano log-logistic SPEI.
+- Flowering heat days (daily mean > 20 °C), flowering dry-spell length, and flowering mean temperature.
+- SoilGrids clay and SOC as static county or region context.
+
+Climate anomalies are measured against each county’s or region’s training-period climate.
+
+### Quantile intervals
+
+XGBoost quantile regression is fit on the yield anomaly at α = 0.1, 0.5 and 0.9. The training-only trend is added back. The 80% interval is the ordered pair of the 10th and 90th percentile predictions.
+
+## Original Swedish results, reproduced
+
+The original three-cereal pipeline was rerun on current `main` inputs and matched the previous published MAE values. Those files are kept as `outputs/sweden_original_*`.
 
 | Crop | County mean | Last-5 MA | Linear trend | Ridge | Random Forest | XGBoost | XGB MAE % | XGB anomaly R² |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -64,34 +93,51 @@ MAE is in `kg/ha`. MAE % uses the crop’s 2005–2025 mean yield. Values are ro
 | Spring barley | 837 | 663 | 919 | 612 | **599** | 606 | 15.8% | −0.01 |
 | Oats | 741 | 620 | 780 | 608 | **598** | 618 | 16.5% | 0.08 |
 
-Weather-aware models beat the three simple baselines on every crop. Random Forest has the lowest test MAE; XGBoost is within 20 kg/ha. Anomaly R² is near zero: most of the kg/ha skill comes from the recent yield level, and weather adds a smaller correction.
+Original 2018 XGBoost MAE: winter wheat 1,188, spring barley 854, oats 968 kg/ha. Winter wheat stayed close to the last-five-year baseline.
+
+The original 2050s climate-only SMHI scenarios are unchanged: winter wheat +5.7% RCP4.5 and +7.0% RCP8.5; spring barley −3.9% in both scenarios; oats −5.3% RCP4.5 and −5.6% RCP8.5.
+
+## Upgraded Swedish out-of-time results, 2005–2025
+
+MAE and RMSE are kg/ha. The upgraded three-cereal models use the new drought, soil and flowering features. One spring-barley training row and one oats training row drop relative to the original frame because the extra seasonal windows are incomplete.
+
+| Crop | Last-5 MA | XGBoost MAE | XGBoost RMSE | XGB MAE % | n |
+|---|---:|---:|---:|---:|---:|
+| Winter wheat | 1,033 | 878 | 1,054 | 14.7% | 320 |
+| Spring barley | 663 | 567 | 724 | 14.8% | 441 |
+| Oats | 620 | 559 | 707 | 15.0% | 360 |
+| Winter rape | 651 | 530 | 662 | 17.1% | 226 |
+| Table potatoes | 4,563 | 4,328 | 5,324 | 15.7% | 217 |
+| Sugar beet | 12,507 | 10,885 | 13,825 | 18.3% | 78 |
+
+On the three cereals, the upgraded XGBoost MAE is lower than the original XGBoost MAE. Winter rape XGBoost beats last-5, but the linear-trend baseline is lower still (479 kg/ha). Table-potato XGBoost beats last-5, but the county-mean baseline is lower (3,727 kg/ha). Sugar-beet XGBoost is essentially tied with the linear trend (10,899 kg/ha).
+
+## Denmark out-of-time results, 2017–2025
+
+| Crop | Last-5 MA | Linear trend | XGBoost MAE | XGBoost RMSE | XGB MAE % | n |
+|---|---:|---:|---:|---:|---:|---:|
+| Winter wheat | 777 | **729** | 789 | 926 | 10.1% | 72 |
+| Spring barley | 843 | 1,078 | **756** | 1,016 | 13.3% | 72 |
+| Oats, mixed grains | 747 | 905 | **707** | 893 | 14.5% | 72 |
+| Rapeseed total | 409 | **367** | 375 | 471 | 9.3% | 72 |
+| Potatoes for consumption | 7,464 | **7,230** | 7,759 | 10,024 | 21.0% | 72 |
+| Sugar beet | 14,728 | **12,610** | 16,911 | 18,602 | 22.5% | 18 |
+
+XGBoost beats last-5 for Danish spring barley, oats and rapeseed. It does not beat last-5 for winter wheat, potatoes or sugar beet. Linear trend is the strongest simple baseline for several Danish crops. The Danish sugar-beet test set has only 18 rows, mostly Funen and Sjælland after 2016.
 
 ## 2018 drought backtest
 
-Official yields fell sharply in 2018. The table compares XGBoost with the last-five-year baseline, which is the relevant non-weather forecast after a run of high-yield years.
+The upgraded drought features and quantile models are compared with the original Swedish backtest. Improvement is reported even where it is incomplete.
 
-| Crop | Counties | Actual mean | XGBoost mean | Last-5 mean | XGBoost MAE | Last-5 MAE |
-|---|---:|---:|---:|---:|---:|---:|
-| Oats | 15 | 2,269 | 3,160 | 3,812 | 968 | 1,544 |
-| Spring barley | 21 | 2,689 | 3,123 | 3,549 | 854 | 1,026 |
-| Winter wheat | 15 | 4,199 | 5,361 | 5,365 | 1,188 | 1,175 |
+| Crop | Original XGB MAE | Upgraded XGB MAE | Upgraded Q10 MAE | 80% interval coverage in 2018 |
+|---|---:|---:|---:|---:|
+| Winter wheat | 1,188 | 915 | 681 | 0.20 |
+| Spring barley | 854 | 726 | 689 | 0.43 |
+| Oats | 968 | 772 | 615 | 0.40 |
 
-XGBoost moves oats and spring barley toward the observed 2018 collapse. Winter wheat stays close to the last-five-year baseline: 2018 heat and May–July rainfall were outside the 1965–2004 training envelope, and the historical winter-wheat drought response was smaller than the 2018 loss. County-level detail is in `outputs/figures/drought_2018_backtest.png`.
+The upgraded mean model moves 2018 winter wheat from 5,361 to 4,998 kg/ha against an actual mean of 4,199. That is a real improvement over the original miss, and the lower quantile is closer still, but the 80% interval covers only 20% of winter-wheat counties. Across the full 2005–2025 Swedish test set, 80% coverage is 0.25 for winter wheat, 0.42 for spring barley and 0.52 for oats. The intervals are too narrow and are not yet calibrated tail probabilities.
 
-## 2050s climate-only forecast
-
-Forecasts use SMHI county RCP4.5 and RCP8.5 ensembles for 2041–2070, applied as deltas to 2015–2024 analog weather. Technology is held at the 2015–2024 mean yield, so the percentages are climate-only effects. Only county × crop pairs with official recent harvests are included.
-
-| Crop | Scenario | Counties | 2015–2024 baseline | 2050s climate-only | Change | Ensemble range |
-|---|---|---:|---:|---:|---:|---|
-| Winter wheat | RCP4.5 | 17 | 6,080 | 6,428 | +5.7% | −2.7% to +8.1% |
-| Winter wheat | RCP8.5 | 17 | 6,080 | 6,507 | +7.0% | −2.3% to +8.1% |
-| Spring barley | RCP4.5 | 21 | 3,861 | 3,711 | −3.9% | −6.7% to −4.1% |
-| Spring barley | RCP8.5 | 21 | 3,861 | 3,711 | −3.9% | −7.7% to −4.4% |
-| Oats | RCP4.5 | 19 | 3,695 | 3,501 | −5.3% | −9.5% to −2.9% |
-| Oats | RCP8.5 | 19 | 3,695 | 3,487 | −5.6% | −11.1% to −3.0% |
-
-SMHI publishes these county series as RCP4.5 and RCP8.5. They are the official Swedish regional brackets used here for the requested SSP2-4.5 / SSP5-8.5 comparison. Ensemble ranges combine the SMHI 10th–90th percentile climate spread with the model response.
+Denmark 2018 XGBoost MAE: winter wheat 1,391, spring barley 1,644, oats 1,215, rapeseed 454, potatoes 10,744, sugar beet 5,527 kg/ha. For the Danish cereals, every 2018 observation fell below the model’s 10th percentile, so the interval also failed as a drought envelope.
 
 ## Reproduce
 
@@ -102,15 +148,19 @@ python scripts/pipeline.py
 python scripts/make_case_study.py
 ```
 
-`fetch_real_data.py` caches official downloads under `data/real/`. The pipeline writes metrics, SHAP tables, forecasts and figures under `outputs/`. Chrome or Chromium is used only to print `outputs/case_study.html` to PDF.
+`fetch_real_data.py` caches official downloads under `data/real/` and `data/real/denmark/`. The pipeline first reproduces the original Swedish models, then writes the upgraded Nordic metrics. Chrome or Chromium prints the case study to PDF.
 
 ## Limitations
 
-- County weather is a spatial average, not a field observation.
+- County and region weather is a spatial average, not a field observation.
 - Early SCB standard errors are often unpublished.
+- Flowering windows are fixed calendars.
+- SPEI-3 here is a Thornthwaite z-score, not a fitted log-logistic SPEI.
+- SoilGrids values are point samples around centroids, not cadastral soil maps.
+- Quantile intervals under-cover the nominal 80% level.
+- Danish regional history is short, crop definitions change across tables, and HST77 area is published in 1,000 ha.
 - The models do not represent irrigation, variety change or other adaptation.
-- 2018 winter wheat is a hard out-of-sample drought test; the weather correction is small for that crop.
-- 2050s results are climate-only statistical scenarios, not farm-level advice.
+- 2050s results remain Swedish climate-only statistical scenarios from the original models.
 
 ## License
 

@@ -1,0 +1,45 @@
+crop,county,first_year,last_year,n_years
+potatoes,Blekinge,1965,1985,21
+potatoes,Dalarna,1965,2025,58
+potatoes,Gotland,1965,2025,57
+potatoes,Gävleborg,1965,2015,41
+potatoes,Halland,1965,2025,58
+potatoes,Jämtland,1965,1985,20
+potatoes,Jönköping,1965,2005,25
+potatoes,Kalmar,1965,2013,40
+potatoes,Kronoberg,1965,1985,21
+potatoes,Norrbotten,1965,2020,53
+potatoes,Skåne,1965,2025,58
+potatoes,Stockholm,1965,1985,21
+potatoes,Södermanland,1965,1985,21
+potatoes,Uppsala,1965,2005,30
+potatoes,Värmland,1965,2025,53
+potatoes,Västerbotten,1965,2022,49
+potatoes,Västernorrland,1965,2011,30
+potatoes,Västmanland,1965,1985,17
+potatoes,Västra Götaland,1965,2025,58
+potatoes,Örebro,1965,2023,55
+potatoes,Östergötland,1965,2025,58
+sugar_beet,Blekinge,1965,2025,58
+sugar_beet,Gotland,1965,2007,40
+sugar_beet,Halland,1965,2025,58
+sugar_beet,Kalmar,1965,2016,49
+sugar_beet,Skåne,1965,2025,58
+sugar_beet,Västra Götaland,2007,2007,1
+sugar_beet,Östergötland,1965,1985,5
+winter_rape,Blekinge,1965,2025,32
+winter_rape,Dalarna,2017,2021,2
+winter_rape,Gotland,1965,2025,51
+winter_rape,Halland,1965,2025,36
+winter_rape,Jönköping,1975,2022,13
+winter_rape,Kalmar,1965,2025,51
+winter_rape,Kronoberg,1980,1992,6
+winter_rape,Skåne,1965,2025,53
+winter_rape,Stockholm,1965,2025,39
+winter_rape,Södermanland,1965,2025,36
+winter_rape,Uppsala,1965,2025,31
+winter_rape,Värmland,1985,2020,2
+winter_rape,Västmanland,1975,2025,16
+winter_rape,Västra Götaland,1965,2025,51
+winter_rape,Örebro,1978,2025,20
+winter_rape,Östergötland,1965,2025,53

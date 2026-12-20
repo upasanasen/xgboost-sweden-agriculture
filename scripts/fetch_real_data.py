@@ -29,6 +29,7 @@ Usage
 -----
     python scripts/fetch_real_data.py
     python scripts/fetch_real_data.py --force
+    python scripts/fetch_extensions.py
 """
 from __future__ import annotations
 
@@ -1065,6 +1066,9 @@ def main() -> None:
     if not args.skip_scenarios:
         fetch_scenarios(force=args.force)
     write_provenance(yields, coverage)
+    from fetch_extensions import run_extensions
+
+    run_extensions(force=args.force)
     log("done")
 
 
