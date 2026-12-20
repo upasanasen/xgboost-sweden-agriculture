@@ -1,0 +1,741 @@
+{
+  "counties": {
+    "01": {
+      "county": "Stockholm",
+      "monthly_temp_stations": [
+        "97200",
+        "97100",
+        "98040",
+        "97120",
+        "99450",
+        "87450"
+      ],
+      "monthly_precip_stations": [
+        "98310",
+        "98440",
+        "98170",
+        "97160",
+        "98080",
+        "97100",
+        "98040",
+        "97120"
+      ],
+      "daily_temp_stations": [
+        "97200",
+        "97100",
+        "98040"
+      ],
+      "daily_precip_stations": [
+        "98310",
+        "98440",
+        "97160",
+        "98080"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "03": {
+      "county": "Uppsala",
+      "monthly_temp_stations": [
+        "97530",
+        "108320",
+        "108110",
+        "97510",
+        "97490",
+        "106160"
+      ],
+      "monthly_precip_stations": [
+        "107010",
+        "97530",
+        "97520",
+        "107100",
+        "97540",
+        "97380",
+        "108320",
+        "97330"
+      ],
+      "daily_temp_stations": [
+        "97530",
+        "108320",
+        "108110"
+      ],
+      "daily_precip_stations": [
+        "107040",
+        "107010",
+        "97530",
+        "97520"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "04": {
+      "county": "S\u00f6dermanland",
+      "monthly_temp_stations": [
+        "96040",
+        "87400",
+        "96190",
+        "96000",
+        "95020",
+        "95030"
+      ],
+      "monthly_precip_stations": [
+        "96010",
+        "86520",
+        "96040",
+        "96200",
+        "86660",
+        "97170",
+        "96230",
+        "87400"
+      ],
+      "daily_temp_stations": [
+        "96040",
+        "87400",
+        "96190"
+      ],
+      "daily_precip_stations": [
+        "96010",
+        "96040",
+        "96200",
+        "86660"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "05": {
+      "county": "\u00d6sterg\u00f6tland",
+      "monthly_temp_stations": [
+        "85240",
+        "86470",
+        "86330",
+        "87150",
+        "86200",
+        "86340"
+      ],
+      "monthly_precip_stations": [
+        "85250",
+        "85240",
+        "85430",
+        "86120",
+        "86410",
+        "75590",
+        "85330",
+        "84270"
+      ],
+      "daily_temp_stations": [
+        "85240",
+        "86470",
+        "86330"
+      ],
+      "daily_precip_stations": [
+        "85250",
+        "85240",
+        "85430",
+        "86120"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "06": {
+      "county": "J\u00f6nk\u00f6ping",
+      "monthly_temp_stations": [
+        "74180",
+        "74490",
+        "74440",
+        "74460",
+        "74420",
+        "74530"
+      ],
+      "monthly_precip_stations": [
+        "74250",
+        "74270",
+        "74180",
+        "74240",
+        "74480",
+        "73200",
+        "74470",
+        "74490"
+      ],
+      "daily_temp_stations": [
+        "74180",
+        "74490",
+        "74440"
+      ],
+      "daily_precip_stations": [
+        "74250",
+        "74270",
+        "74180",
+        "74240"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "07": {
+      "county": "Kronoberg",
+      "monthly_temp_stations": [
+        "74080",
+        "63280",
+        "63500",
+        "64520",
+        "65450",
+        "63450"
+      ],
+      "monthly_precip_stations": [
+        "64410",
+        "64550",
+        "65450",
+        "63330",
+        "63670",
+        "75090",
+        "63500",
+        "65370"
+      ],
+      "daily_temp_stations": [
+        "74080",
+        "63280",
+        "63500"
+      ],
+      "daily_precip_stations": [
+        "64410",
+        "64550",
+        "65450",
+        "63330"
+      ],
+      "era5_months_filled": 22,
+      "era5_days_filled": 671,
+      "used_era5": true
+    },
+    "08": {
+      "county": "Kalmar",
+      "monthly_temp_stations": [
+        "76160",
+        "66420",
+        "77220",
+        "66320",
+        "75240",
+        "76530"
+      ],
+      "monthly_precip_stations": [
+        "76160",
+        "76020",
+        "75310",
+        "65500",
+        "65440",
+        "66430",
+        "65360",
+        "65630"
+      ],
+      "daily_temp_stations": [
+        "76160",
+        "66420",
+        "77220"
+      ],
+      "daily_precip_stations": [
+        "76160",
+        "76020",
+        "75310",
+        "65500"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "09": {
+      "county": "Gotland",
+      "monthly_temp_stations": [
+        "78400",
+        "78280",
+        "78140",
+        "68550",
+        "79580",
+        "78550"
+      ],
+      "monthly_precip_stations": [
+        "78390",
+        "78420",
+        "78400",
+        "78140",
+        "68550",
+        "79580",
+        "78280",
+        "78270"
+      ],
+      "daily_temp_stations": [
+        "78400",
+        "78280",
+        "78140"
+      ],
+      "daily_precip_stations": [
+        "78390",
+        "78400",
+        "78140",
+        "68550"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "10": {
+      "county": "Blekinge",
+      "monthly_temp_stations": [
+        "65160",
+        "64130",
+        "64020",
+        "65020",
+        "65090",
+        "65130"
+      ],
+      "monthly_precip_stations": [
+        "65160",
+        "65150",
+        "65260",
+        "65200",
+        "64130",
+        "65090",
+        "64020",
+        "64170"
+      ],
+      "daily_temp_stations": [
+        "65160",
+        "64130",
+        "64020"
+      ],
+      "daily_precip_stations": [
+        "65160",
+        "65150",
+        "65260",
+        "65200"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "12": {
+      "county": "Sk\u00e5ne",
+      "monthly_temp_stations": [
+        "53430",
+        "64030",
+        "63220",
+        "62180",
+        "62260",
+        "52230"
+      ],
+      "monthly_precip_stations": [
+        "53540",
+        "63010",
+        "63070",
+        "53410",
+        "53430",
+        "64030",
+        "54720",
+        "52520"
+      ],
+      "daily_temp_stations": [
+        "53430",
+        "64030",
+        "63220"
+      ],
+      "daily_precip_stations": [
+        "53540",
+        "63010",
+        "63070",
+        "53410"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "13": {
+      "county": "Halland",
+      "monthly_temp_stations": [
+        "72080",
+        "62410",
+        "62400",
+        "71190",
+        "63600",
+        "72120"
+      ],
+      "monthly_precip_stations": [
+        "72080",
+        "62400",
+        "72180",
+        "63320",
+        "72300",
+        "62220",
+        "63480",
+        "71190"
+      ],
+      "daily_temp_stations": [
+        "72080",
+        "62410",
+        "62400"
+      ],
+      "daily_precip_stations": [
+        "72080",
+        "62400",
+        "72180",
+        "63320"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "14": {
+      "county": "V\u00e4stra G\u00f6taland",
+      "monthly_temp_stations": [
+        "82110",
+        "82260",
+        "82230",
+        "83320",
+        "83270",
+        "72450"
+      ],
+      "monthly_precip_stations": [
+        "82110",
+        "82260",
+        "82230",
+        "83150",
+        "83210",
+        "82020",
+        "83220",
+        "72560"
+      ],
+      "daily_temp_stations": [
+        "82110",
+        "82260",
+        "82230"
+      ],
+      "daily_precip_stations": [
+        "82110",
+        "82260",
+        "82230",
+        "83150"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "17": {
+      "county": "V\u00e4rmland",
+      "monthly_temp_stations": [
+        "93520",
+        "93220",
+        "103090",
+        "92100",
+        "94180",
+        "102540"
+      ],
+      "monthly_precip_stations": [
+        "93520",
+        "93500",
+        "93370",
+        "103080",
+        "92530",
+        "93250",
+        "103090",
+        "92420"
+      ],
+      "daily_temp_stations": [
+        "93520",
+        "93220",
+        "103090"
+      ],
+      "daily_precip_stations": [
+        "93520",
+        "93500",
+        "93370",
+        "103080"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "18": {
+      "county": "\u00d6rebro",
+      "monthly_temp_stations": [
+        "94050",
+        "94580",
+        "95530",
+        "95160",
+        "85490",
+        "95130"
+      ],
+      "monthly_precip_stations": [
+        "95240",
+        "94170",
+        "95160",
+        "95040",
+        "95250",
+        "94050",
+        "84490",
+        "94580"
+      ],
+      "daily_temp_stations": [
+        "94050",
+        "94580",
+        "95160"
+      ],
+      "daily_precip_stations": [
+        "95240",
+        "94170",
+        "95160",
+        "95040"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "19": {
+      "county": "V\u00e4stmanland",
+      "monthly_temp_stations": [
+        "96350",
+        "96550",
+        "96370",
+        "96560",
+        "96310",
+        "95490"
+      ],
+      "monthly_precip_stations": [
+        "96440",
+        "95360",
+        "95500",
+        "96350",
+        "96550",
+        "95490",
+        "96390",
+        "105060"
+      ],
+      "daily_temp_stations": [
+        "96350",
+        "96550",
+        "96370"
+      ],
+      "daily_precip_stations": [
+        "96440",
+        "95360",
+        "95500",
+        "96350"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "20": {
+      "county": "Dalarna",
+      "monthly_temp_stations": [
+        "104580",
+        "105370",
+        "105260",
+        "105450",
+        "104090",
+        "103410"
+      ],
+      "monthly_precip_stations": [
+        "104580",
+        "114070",
+        "103570",
+        "114120",
+        "105450",
+        "113100",
+        "115030",
+        "105310"
+      ],
+      "daily_temp_stations": [
+        "104580",
+        "105370",
+        "105260"
+      ],
+      "daily_precip_stations": [
+        "104580",
+        "103570",
+        "114120",
+        "105450"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "21": {
+      "county": "G\u00e4vleborg",
+      "monthly_temp_stations": [
+        "117440",
+        "114410",
+        "107440",
+        "116430",
+        "117430",
+        "117160"
+      ],
+      "monthly_precip_stations": [
+        "116480",
+        "117440",
+        "115320",
+        "106540",
+        "115450",
+        "114390",
+        "125110",
+        "114480"
+      ],
+      "daily_temp_stations": [
+        "117440",
+        "107440",
+        "116430"
+      ],
+      "daily_precip_stations": [
+        "116480",
+        "117440",
+        "115320",
+        "106540"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "22": {
+      "county": "V\u00e4sternorrland",
+      "monthly_temp_stations": [
+        "127380",
+        "127310",
+        "128390",
+        "138240",
+        "127130",
+        "137080"
+      ],
+      "monthly_precip_stations": [
+        "137090",
+        "137100",
+        "127570",
+        "137020",
+        "127560",
+        "137200",
+        "127340",
+        "127380"
+      ],
+      "daily_temp_stations": [
+        "127380",
+        "127310",
+        "138240"
+      ],
+      "daily_precip_stations": [
+        "137090",
+        "137100",
+        "127570",
+        "137020"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "23": {
+      "county": "J\u00e4mtland",
+      "monthly_temp_stations": [
+        "134110",
+        "134090",
+        "133050",
+        "132030",
+        "122330",
+        "124110"
+      ],
+      "monthly_precip_stations": [
+        "134090",
+        "133300",
+        "133190",
+        "133050",
+        "133240",
+        "124480",
+        "133100",
+        "144040"
+      ],
+      "daily_temp_stations": [
+        "134110",
+        "134090",
+        "133050"
+      ],
+      "daily_precip_stations": [
+        "134090",
+        "133300",
+        "133050",
+        "133240"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "24": {
+      "county": "V\u00e4sterbotten",
+      "monthly_temp_stations": [
+        "148330",
+        "158750",
+        "147100",
+        "161710",
+        "140480",
+        "157860"
+      ],
+      "monthly_precip_stations": [
+        "148370",
+        "147460",
+        "157750",
+        "148330",
+        "158750",
+        "146350",
+        "147100",
+        "160710"
+      ],
+      "daily_temp_stations": [
+        "148330",
+        "158750",
+        "147100"
+      ],
+      "daily_precip_stations": [
+        "148370",
+        "147460",
+        "157750",
+        "148330"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 0,
+      "used_era5": false
+    },
+    "25": {
+      "county": "Norrbotten",
+      "monthly_temp_stations": [
+        "180760",
+        "170930",
+        "180940",
+        "181900",
+        "161940",
+        "167710"
+      ],
+      "monthly_precip_stations": [
+        "169980",
+        "180760",
+        "170930",
+        "170760",
+        "167980",
+        "170670",
+        "182800",
+        "180960"
+      ],
+      "daily_temp_stations": [
+        "180760",
+        "170930",
+        "180940"
+      ],
+      "daily_precip_stations": [
+        "169980",
+        "180760",
+        "170930",
+        "170760"
+      ],
+      "era5_months_filled": 0,
+      "era5_days_filled": 714,
+      "used_era5": true
+    }
+  },
+  "era5_fallback_months": 22,
+  "era5_fallback_days": 1385
+}
