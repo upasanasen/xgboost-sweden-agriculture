@@ -1,0 +1,31 @@
+{
+  "yield_source": "https://api.scb.se/OV0104/v1/doris/en/ssd/START/JO/JO0601/SkordarL2",
+  "yield_fallback": "https://statistik.sjv.se/PXWeb/api/v1/sv/Jordbruksverkets%20statistikdatabas/Skordar/JO0601J01.px",
+  "climate_obs": "https://opendata-download-metobs.smhi.se/api/version/1.0.json",
+  "era5_fallback": "https://archive-api.open-meteo.com/v1/archive",
+  "scenarios": "https://www.smhi.se/en/climate/tools-and-inspiration/climate-change-scenario/climate-change-scenario-tool",
+  "years": [
+    1965,
+    2025
+  ],
+  "crops": {
+    "10": "winter_wheat",
+    "45": "spring_barley",
+    "50": "oats"
+  },
+  "n_yield_rows": 3264,
+  "n_uncertain_yields": 5,
+  "climate_coverage": {
+    "era5_fallback_months": 22,
+    "era5_fallback_days": 1385
+  },
+  "aggregation": {
+    "skane": "Kristianstad (11) + Malmöhus (122) through 1996, production-weighted",
+    "vastra_gotaland": "Göteborg och Bohus (141) + Älvsborg (15) + Skaraborg (16) through 1997, production-weighted"
+  },
+  "units": {
+    "yield": "kg/ha",
+    "temperature": "°C",
+    "precipitation": "mm"
+  }
+}

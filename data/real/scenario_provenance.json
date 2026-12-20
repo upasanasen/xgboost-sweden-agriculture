@@ -1,0 +1,12 @@
+{
+  "source": "SMHI Climate Change Scenario Tool, county graphs",
+  "tool_url": "https://www.smhi.se/en/climate/tools-and-inspiration/climate-change-scenario/climate-change-scenario-tool",
+  "data_root": "https://www.smhi.se/pd/klimatsystem/climate_scenario",
+  "scenarios": [
+    "RCP4.5",
+    "RCP8.5"
+  ],
+  "reference_period_anomalies": "1971-2000",
+  "ensemble": "EURO-CORDEX regional ensemble published by SMHI; num_models recorded per file",
+  "note": "SMHI publishes RCP4.5 and RCP8.5 county series. These are the official Swedish regional counterparts used here for SSP2-4.5 / SSP5-8.5 planning brackets. SSP-labelled graph files were not available at the same endpoint."
+}

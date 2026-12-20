@@ -1,0 +1,196 @@
+county_code,county,crop,year,method,n_predecessors
+12,Skåne,oats,1965,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1965,production_weighted_predecessor_merge,3
+12,Skåne,oats,1966,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1966,production_weighted_predecessor_merge,3
+12,Skåne,oats,1967,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1967,production_weighted_predecessor_merge,3
+12,Skåne,oats,1968,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1968,production_weighted_predecessor_merge,3
+12,Skåne,oats,1969,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1969,production_weighted_predecessor_merge,3
+12,Skåne,oats,1970,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1970,production_weighted_predecessor_merge,3
+12,Skåne,oats,1971,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1971,production_weighted_predecessor_merge,3
+12,Skåne,oats,1972,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1972,production_weighted_predecessor_merge,3
+12,Skåne,oats,1973,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1973,production_weighted_predecessor_merge,3
+12,Skåne,oats,1974,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1974,production_weighted_predecessor_merge,3
+12,Skåne,oats,1975,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1975,production_weighted_predecessor_merge,3
+12,Skåne,oats,1976,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1976,production_weighted_predecessor_merge,3
+12,Skåne,oats,1977,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1977,production_weighted_predecessor_merge,3
+12,Skåne,oats,1978,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1978,production_weighted_predecessor_merge,3
+12,Skåne,oats,1979,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1979,production_weighted_predecessor_merge,3
+12,Skåne,oats,1980,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1980,production_weighted_predecessor_merge,3
+12,Skåne,oats,1981,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1981,production_weighted_predecessor_merge,3
+12,Skåne,oats,1982,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1982,production_weighted_predecessor_merge,3
+12,Skåne,oats,1983,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1983,production_weighted_predecessor_merge,3
+12,Skåne,oats,1984,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1984,production_weighted_predecessor_merge,3
+12,Skåne,oats,1985,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1985,production_weighted_predecessor_merge,3
+12,Skåne,oats,1986,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1986,production_weighted_predecessor_merge,3
+12,Skåne,oats,1987,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1987,production_weighted_predecessor_merge,3
+12,Skåne,oats,1988,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1988,production_weighted_predecessor_merge,3
+12,Skåne,oats,1989,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1989,production_weighted_predecessor_merge,3
+12,Skåne,oats,1990,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1990,production_weighted_predecessor_merge,3
+12,Skåne,oats,1991,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1991,production_weighted_predecessor_merge,3
+12,Skåne,oats,1992,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1992,production_weighted_predecessor_merge,3
+12,Skåne,oats,1993,production_weighted_partial_predecessor_merge,1
+14,Västra Götaland,oats,1993,production_weighted_partial_predecessor_merge,2
+12,Skåne,oats,1994,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1994,production_weighted_partial_predecessor_merge,2
+12,Skåne,oats,1995,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1995,production_weighted_predecessor_merge,3
+12,Skåne,oats,1996,production_weighted_predecessor_merge,2
+14,Västra Götaland,oats,1996,production_weighted_predecessor_merge,3
+14,Västra Götaland,oats,1997,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1965,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1965,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1966,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1966,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1967,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1967,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1968,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1968,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1969,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1969,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1970,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1970,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1971,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1971,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1972,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1972,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1973,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1973,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1974,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1974,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1975,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1975,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1976,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1976,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1977,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1977,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1978,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1978,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1979,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1979,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1980,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1980,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1981,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1981,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1982,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1982,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1983,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1983,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1984,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1984,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1985,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1985,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1986,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1986,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1987,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1987,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1988,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1988,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1989,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1989,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1990,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1990,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1991,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1991,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1992,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1992,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1993,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1993,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1994,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1994,production_weighted_partial_predecessor_merge,2
+12,Skåne,spring_barley,1995,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1995,production_weighted_predecessor_merge,3
+12,Skåne,spring_barley,1996,production_weighted_predecessor_merge,2
+14,Västra Götaland,spring_barley,1996,production_weighted_predecessor_merge,3
+14,Västra Götaland,spring_barley,1997,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1965,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1965,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1966,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1966,production_weighted_partial_predecessor_merge,2
+12,Skåne,winter_wheat,1967,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1967,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1968,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1968,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1969,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1969,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1970,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1970,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1971,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1971,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1972,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1972,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1973,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1973,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1974,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1974,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1975,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1975,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1976,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1976,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1977,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1977,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1978,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1978,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1979,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1979,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1980,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1980,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1981,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1981,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1982,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1982,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1983,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1983,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1984,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1984,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1985,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1985,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1986,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1986,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1987,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1987,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1988,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1988,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1989,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1989,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1990,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1990,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1991,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1991,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1992,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1992,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1993,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1993,production_weighted_partial_predecessor_merge,2
+12,Skåne,winter_wheat,1994,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1994,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1995,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1995,production_weighted_predecessor_merge,3
+12,Skåne,winter_wheat,1996,production_weighted_predecessor_merge,2
+14,Västra Götaland,winter_wheat,1996,production_weighted_predecessor_merge,3
+14,Västra Götaland,winter_wheat,1997,production_weighted_predecessor_merge,3
