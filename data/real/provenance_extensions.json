@@ -1,0 +1,43 @@
+{
+  "sweden_extra_crops": {
+    "source": "https://api.scb.se/OV0104/v1/doris/en/ssd/START/JO/JO0601/SkordarL2",
+    "crops": {
+      "150": "potatoes",
+      "170": "sugar_beet",
+      "180": "winter_rape"
+    },
+    "potato_definition": "SCB crop 150 table potatoes (matpotatis); starch potatoes 160 kept separate and not modelled",
+    "n_rows": 1605
+  },
+  "soil_moisture": {
+    "source": "https://archive-api.open-meteo.com/v1/archive",
+    "product": "ERA5-Land daily volumetric soil water, 0-7 cm and 7-28 cm",
+    "unit": "m3/m3"
+  },
+  "soil_context": {
+    "source": "https://rest.isric.org/soilgrids/v2.0/properties/query",
+    "citation": "Poggio et al. 2021, SoilGrids 2.0, SOIL, https://doi.org/10.5194/soil-7-217-2021",
+    "lucas_note": "LUCAS topsoil microdata require ESDAC registration and were not downloaded.",
+    "depths": "0-5 cm and 5-15 cm means converted with SoilGrids d_factor; clay/sand/silt in %, SOC in g/kg"
+  },
+  "denmark_yields": {
+    "hst77": "https://api.statbank.dk/v1/tableinfo/HST77",
+    "hst88": "https://api.statbank.dk/v1/tableinfo/HST88",
+    "grov88": "https://api.statbank.dk/v1/tableinfo/GROV88",
+    "years_regional": "HST77 2006-2024; HST88/GROV88 2025 where published",
+    "hst88_2026_note": "HST88 lists 2026, but regional 2026 yields were '..' at fetch time; 2026 is excluded.",
+    "unit": "Published hkg/ha converted to kg/ha by multiplying by 100",
+    "n_rows": 1002,
+    "oats_definition": "HST77 oats are 'Oats, mixed grains and other grains'; HST88 2025 oats are 'Oats'",
+    "rape_definition": "HST77 winter rape ends in 2014; later DST tables publish rape total only"
+  },
+  "denmark_weather": {
+    "source": "https://opendataapi.dmi.dk/v2/climateData/collections/stationValue/items",
+    "parameters": {
+      "mean_temp": "daily mean temperature °C",
+      "acc_precip": "daily accumulated precipitation mm"
+    },
+    "quality": "DMI climateData stationValue, quality-controlled daily values",
+    "era5_fallback": "https://archive-api.open-meteo.com/v1/archive"
+  }
+}
