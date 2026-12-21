@@ -1,0 +1,149 @@
+{
+  "fetched_at_utc": "2026-12-21T18:33:53.239370+00:00",
+  "price_years_used": [
+    2018,
+    2025
+  ],
+  "sweden_prices": {
+    "source": "Jordbruksverket JO1001L1 annual settlement prices",
+    "url": "https://statistik.jordbruksverket.se/PXWeb/api/v1/sv/Jordbruksverkets%20statistikdatabas/Priser%20och%20prisindex/Priser/Avrakningspriser20/JO1001L1.px",
+    "unit": "SEK per 100 kg",
+    "years_in_table": "2015-2025",
+    "quality_note": "Jordbruksverket notes that some cereal prices for the latest harvest are preliminary and may be revised. 2025 is the latest published year.",
+    "mapping": {
+      "1": {
+        "crop": "winter_wheat",
+        "product": "Höstvete",
+        "product_en": "Winter wheat",
+        "unit": "SEK per 100 kg"
+      },
+      "5": {
+        "crop": "spring_barley",
+        "product": "Korn",
+        "product_en": "Barley",
+        "unit": "SEK per 100 kg",
+        "note": "JO1001 publishes barley (korn), not a separate spring-barley settlement price."
+      },
+      "8": {
+        "crop": "oats",
+        "product": "Foderhavre",
+        "product_en": "Feed oats",
+        "unit": "SEK per 100 kg",
+        "note": "JO1001 publishes feed oats (foderhavre); a separate milling-oats series is not in this table."
+      },
+      "10": {
+        "crop": "winter_rape",
+        "product": "Raps",
+        "product_en": "Rape",
+        "unit": "SEK per 100 kg"
+      },
+      "19": {
+        "crop": "potatoes",
+        "product": "Matpotatis",
+        "product_en": "Table potatoes",
+        "unit": "SEK per 100 kg",
+        "note": "Southern and central Sweden; June–August prices refer to early potatoes."
+      },
+      "11": {
+        "crop": "sugar_beet",
+        "product": "Sockerbetor",
+        "product_en": "Sugar beet",
+        "unit": "SEK per 100 kg",
+        "note": "Price at 16% sugar content."
+      }
+    }
+  },
+  "denmark_prices": {
+    "source_2018": "Statistics Denmark LPRIS31 annual agricultural output prices",
+    "source_2025": "Statistics Denmark LPRIS32 annual agricultural output prices",
+    "url_2018": "https://api.statbank.dk/v1/tableinfo/LPRIS31",
+    "url_2025": "https://api.statbank.dk/v1/tableinfo/LPRIS32",
+    "unit": "DKK per 100 kg",
+    "mapping": {
+      "1000": {
+        "crop": "winter_wheat",
+        "product": "Soft wheat",
+        "unit": "DKK per 100 kg"
+      },
+      "1010": {
+        "crop": "spring_barley",
+        "product": "Barley",
+        "unit": "DKK per 100 kg",
+        "note": "LPRIS publishes barley, not a separate spring-barley settlement price."
+      },
+      "1015": {
+        "crop": "oats",
+        "product": "Oats",
+        "unit": "DKK per 100 kg",
+        "note": "Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+      },
+      "1025": {
+        "crop": "rape_total",
+        "product": "Rape",
+        "unit": "DKK per 100 kg"
+      },
+      "1170": {
+        "crop": "potatoes",
+        "product": "Potatoes for consumption",
+        "unit": "DKK per 100 kg"
+      },
+      "1035": {
+        "crop": "sugar_beet",
+        "product": "Sugar beet, unit value",
+        "unit": "DKK per 100 kg"
+      }
+    }
+  },
+  "exchange_rates": [
+    {
+      "country": "Sweden",
+      "year": 2018,
+      "currency": "SEK",
+      "fx_local_per_eur": 10.2567232,
+      "n_obs": 250,
+      "method": "Arithmetic mean of official Riksbank daily SEKEURPMI observations in 2018; not a separately published annual-average series",
+      "source": "Sveriges Riksbank SWEA SEKEURPMI",
+      "source_url": "https://api.riksbank.se/swea/v1/Observations/SEKEURPMI/2018-01-01/2018-12-31",
+      "quote": "SEK per 1 EUR",
+      "published_dkk_per_100_eur": NaN
+    },
+    {
+      "country": "Sweden",
+      "year": 2025,
+      "currency": "SEK",
+      "fx_local_per_eur": 11.067722891566264,
+      "n_obs": 249,
+      "method": "Arithmetic mean of official Riksbank daily SEKEURPMI observations in 2025; not a separately published annual-average series",
+      "source": "Sveriges Riksbank SWEA SEKEURPMI",
+      "source_url": "https://api.riksbank.se/swea/v1/Observations/SEKEURPMI/2025-01-01/2025-12-31",
+      "quote": "SEK per 1 EUR",
+      "published_dkk_per_100_eur": NaN
+    },
+    {
+      "country": "Denmark",
+      "year": 2018,
+      "currency": "DKK",
+      "fx_local_per_eur": 7.4531659999999995,
+      "n_obs": 1,
+      "method": "DNVALA annual average, DKK per 100 EUR, divided by 100 to DKK per 1 EUR",
+      "source": "Statistics Denmark DNVALA / Danmarks Nationalbank",
+      "source_url": "https://api.statbank.dk/v1/tableinfo/DNVALA",
+      "quote": "DKK per 1 EUR",
+      "published_dkk_per_100_eur": 745.3166
+    },
+    {
+      "country": "Denmark",
+      "year": 2025,
+      "currency": "DKK",
+      "fx_local_per_eur": 7.463397,
+      "n_obs": 1,
+      "method": "DNVALA annual average, DKK per 100 EUR, divided by 100 to DKK per 1 EUR",
+      "source": "Statistics Denmark DNVALA / Danmarks Nationalbank",
+      "source_url": "https://api.statbank.dk/v1/tableinfo/DNVALA",
+      "quote": "DKK per 1 EUR",
+      "published_dkk_per_100_eur": 746.3397
+    }
+  ],
+  "gaps": [],
+  "no_imputation": "Missing official prices or rates are left missing. No FAO, futures, or news prices are used."
+}

@@ -1,0 +1,38 @@
+{
+  "gaps": [
+    {
+      "country": "Denmark",
+      "crop": null,
+      "year": 2050,
+      "gap": "No Danish SMHI-equivalent 2050 regional RCP ensemble was retrieved, so 2050 financial scenarios remain Sweden-only"
+    },
+    {
+      "country": "Sweden",
+      "crop": "winter_rape",
+      "year": 2050,
+      "gap": "2050s SMHI climate-only scenarios were produced only for the original three cereals, so no 2050 financial figure is reported for this crop"
+    },
+    {
+      "country": "Sweden",
+      "crop": "potatoes",
+      "year": 2050,
+      "gap": "2050s SMHI climate-only scenarios were produced only for the original three cereals, so no 2050 financial figure is reported for this crop"
+    },
+    {
+      "country": "Sweden",
+      "crop": "sugar_beet",
+      "year": 2050,
+      "gap": "2050s SMHI climate-only scenarios were produced only for the original three cereals, so no 2050 financial figure is reported for this crop"
+    }
+  ],
+  "denmark_2050_financial_scenarios": "Sweden-only",
+  "price_years": {
+    "drought_2018": 2018,
+    "scenarios_2050": 2025
+  },
+  "notes": [
+    "National official average prices, not county farm-gate contracts.",
+    "2050 values are constant-price translations of climate-only yield shocks.",
+    "JO1001 2025 cereal prices may still be preliminary."
+  ]
+}

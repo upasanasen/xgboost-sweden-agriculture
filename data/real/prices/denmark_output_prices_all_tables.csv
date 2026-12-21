@@ -1,0 +1,91 @@
+country,crop,year,product_code,product,product_en,price_per_100kg,currency,unit,source,source_url,note
+Denmark,oats,2015,1015,Oats,Oats,105.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2016,1015,Oats,Oats,95.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2017,1015,Oats,Oats,98.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2018,1015,Oats,Oats,121.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2019,1015,Oats,Oats,116.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2020,1015,Oats,Oats,114.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2020,1015,Oats,Oats,113.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2021,1015,Oats,Oats,134.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2021,1015,Oats,Oats,133.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2022,1015,Oats,Oats,202.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2022,1015,Oats,Oats,202.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2023,1015,Oats,Oats,184.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2023,1015,Oats,Oats,180.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2024,1015,Oats,Oats,171.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,oats,2025,1015,Oats,Oats,135.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"Danish yield series for 2006–2024 is oats, mixed grains and other grains."
+Denmark,potatoes,2015,1170,Potatoes for consumption,Potatoes for consumption,188.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,potatoes,2016,1170,Potatoes for consumption,Potatoes for consumption,174.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,potatoes,2017,1170,Potatoes for consumption,Potatoes for consumption,189.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,potatoes,2018,1170,Potatoes for consumption,Potatoes for consumption,155.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,potatoes,2019,1170,Potatoes for consumption,Potatoes for consumption,183.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,potatoes,2020,1170,Potatoes for consumption,Potatoes for consumption,159.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,potatoes,2020,1170,Potatoes for consumption,Potatoes for consumption,175.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,potatoes,2021,1170,Potatoes for consumption,Potatoes for consumption,149.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,potatoes,2021,1170,Potatoes for consumption,Potatoes for consumption,166.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,potatoes,2022,1170,Potatoes for consumption,Potatoes for consumption,214.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,potatoes,2022,1170,Potatoes for consumption,Potatoes for consumption,230.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,potatoes,2023,1170,Potatoes for consumption,Potatoes for consumption,267.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,potatoes,2023,1170,Potatoes for consumption,Potatoes for consumption,283.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,potatoes,2024,1170,Potatoes for consumption,Potatoes for consumption,369.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,potatoes,2025,1170,Potatoes for consumption,Potatoes for consumption,254.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,rape_total,2015,1025,Rape,Rape,260.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,rape_total,2016,1025,Rape,Rape,268.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,rape_total,2017,1025,Rape,Rape,274.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,rape_total,2018,1025,Rape,Rape,269.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,rape_total,2019,1025,Rape,Rape,272.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,rape_total,2020,1025,Rape,Rape,281.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,rape_total,2020,1025,Rape,Rape,282.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,rape_total,2021,1025,Rape,Rape,343.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,rape_total,2021,1025,Rape,Rape,336.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,rape_total,2022,1025,Rape,Rape,437.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,rape_total,2022,1025,Rape,Rape,431.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,rape_total,2023,1025,Rape,Rape,404.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,rape_total,2023,1025,Rape,Rape,406.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,rape_total,2024,1025,Rape,Rape,343.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,rape_total,2025,1025,Rape,Rape,353.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,spring_barley,2015,1010,Barley,Barley,120.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2016,1010,Barley,Barley,104.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2017,1010,Barley,Barley,110.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2018,1010,Barley,Barley,129.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2019,1010,Barley,Barley,129.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2020,1010,Barley,Barley,115.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2020,1010,Barley,Barley,114.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2021,1010,Barley,Barley,137.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2021,1010,Barley,Barley,138.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2022,1010,Barley,Barley,200.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2022,1010,Barley,Barley,203.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2023,1010,Barley,Barley,189.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2023,1010,Barley,Barley,187.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2024,1010,Barley,Barley,162.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,spring_barley,2025,1010,Barley,Barley,148.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,"LPRIS publishes barley, not a separate spring-barley settlement price."
+Denmark,sugar_beet,2015,1035,"Sugar beet, unit value","Sugar beet, unit value",27.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,sugar_beet,2016,1035,"Sugar beet, unit value","Sugar beet, unit value",25.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,sugar_beet,2017,1035,"Sugar beet, unit value","Sugar beet, unit value",21.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,sugar_beet,2018,1035,"Sugar beet, unit value","Sugar beet, unit value",17.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,sugar_beet,2019,1035,"Sugar beet, unit value","Sugar beet, unit value",18.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,sugar_beet,2020,1035,"Sugar beet, unit value","Sugar beet, unit value",20.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,sugar_beet,2020,1035,"Sugar beet, unit value","Sugar beet, unit value",20.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,sugar_beet,2021,1035,"Sugar beet, unit value","Sugar beet, unit value",20.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,sugar_beet,2021,1035,"Sugar beet, unit value","Sugar beet, unit value",20.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,sugar_beet,2022,1035,"Sugar beet, unit value","Sugar beet, unit value",24.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,sugar_beet,2022,1035,"Sugar beet, unit value","Sugar beet, unit value",24.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,sugar_beet,2023,1035,"Sugar beet, unit value","Sugar beet, unit value",31.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,sugar_beet,2023,1035,"Sugar beet, unit value","Sugar beet, unit value",31.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,sugar_beet,2024,1035,"Sugar beet, unit value","Sugar beet, unit value",29.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,sugar_beet,2025,1035,"Sugar beet, unit value","Sugar beet, unit value",27.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,winter_wheat,2015,1000,Soft wheat,Soft wheat,115.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,winter_wheat,2016,1000,Soft wheat,Soft wheat,105.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,winter_wheat,2017,1000,Soft wheat,Soft wheat,111.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,winter_wheat,2018,1000,Soft wheat,Soft wheat,126.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,winter_wheat,2019,1000,Soft wheat,Soft wheat,134.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,winter_wheat,2020,1000,Soft wheat,Soft wheat,124.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,winter_wheat,2020,1000,Soft wheat,Soft wheat,124.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,winter_wheat,2021,1000,Soft wheat,Soft wheat,145.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,winter_wheat,2021,1000,Soft wheat,Soft wheat,144.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,winter_wheat,2022,1000,Soft wheat,Soft wheat,200.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,winter_wheat,2022,1000,Soft wheat,Soft wheat,204.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,winter_wheat,2023,1000,Soft wheat,Soft wheat,189.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS31,https://api.statbank.dk/v1/tableinfo/LPRIS31,
+Denmark,winter_wheat,2023,1000,Soft wheat,Soft wheat,188.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,winter_wheat,2024,1000,Soft wheat,Soft wheat,158.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,
+Denmark,winter_wheat,2025,1000,Soft wheat,Soft wheat,147.0,DKK,DKK per 100 kg,Statistics Denmark LPRIS32,https://api.statbank.dk/v1/tableinfo/LPRIS32,

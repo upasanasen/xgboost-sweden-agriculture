@@ -1,0 +1,5 @@
+country,year,currency,fx_local_per_eur,n_obs,method,source,source_url,quote,published_dkk_per_100_eur
+Sweden,2018,SEK,10.2567232,250,Arithmetic mean of official Riksbank daily SEKEURPMI observations in 2018; not a separately published annual-average series,Sveriges Riksbank SWEA SEKEURPMI,https://api.riksbank.se/swea/v1/Observations/SEKEURPMI/2018-01-01/2018-12-31,SEK per 1 EUR,
+Sweden,2025,SEK,11.067722891566264,249,Arithmetic mean of official Riksbank daily SEKEURPMI observations in 2025; not a separately published annual-average series,Sveriges Riksbank SWEA SEKEURPMI,https://api.riksbank.se/swea/v1/Observations/SEKEURPMI/2025-01-01/2025-12-31,SEK per 1 EUR,
+Denmark,2018,DKK,7.4531659999999995,1,"DNVALA annual average, DKK per 100 EUR, divided by 100 to DKK per 1 EUR",Statistics Denmark DNVALA / Danmarks Nationalbank,https://api.statbank.dk/v1/tableinfo/DNVALA,DKK per 1 EUR,745.3166
+Denmark,2025,DKK,7.463397,1,"DNVALA annual average, DKK per 100 EUR, divided by 100 to DKK per 1 EUR",Statistics Denmark DNVALA / Danmarks Nationalbank,https://api.statbank.dk/v1/tableinfo/DNVALA,DKK per 1 EUR,746.3397
