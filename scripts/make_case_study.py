@@ -39,15 +39,23 @@ def metric(comparison, country, crop, model, col):
     return float(row[col].iloc[0])
 
 
+def fin_row(summary, country, crop):
+    row = summary[(summary.country == country) & (summary.crop == crop)]
+    if row.empty:
+        return None
+    return row.iloc[0]
+
+
 def main() -> None:
     comparison = pd.read_csv(OUT / "model_comparison.csv")
     drought = pd.read_csv(OUT / "drought_2018_summary.csv")
     ablation = pd.read_csv(OUT / "drought_2018_ablation.csv")
-    intervals = pd.read_csv(OUT / "quantile_interval_coverage.csv")
     original = pd.read_csv(OUT / "sweden_original_model_comparison.csv")
-    headline = json.loads((OUT / "headline_metrics.json").read_text())
     provenance = json.loads((ROOT / "data" / "real" / "provenance.json").read_text())
     ext = json.loads((ROOT / "data" / "real" / "provenance_extensions.json").read_text())
+    prices = pd.read_csv(OUT / "financial_prices_used.csv")
+    fin_2018 = pd.read_csv(OUT / "revenue_at_risk_2018_summary.csv")
+    fin_2050 = pd.read_csv(OUT / "revenue_at_risk_2050_summary.csv")
 
     se_rows = []
     for crop in ["winter_wheat", "spring_barley", "oats", "winter_rape", "potatoes", "sugar_beet"]:
@@ -58,7 +66,6 @@ def main() -> None:
             f"<td>{CROP_LABEL[crop]}</td>"
             f"<td>{fmt(metric(comparison, 'Sweden', crop, 'last5_ma', 'mae_kg_ha'))}</td>"
             f"<td>{fmt(metric(comparison, 'Sweden', crop, 'xgboost', 'mae_kg_ha'))}</td>"
-            f"<td>{fmt(metric(comparison, 'Sweden', crop, 'xgboost', 'rmse_kg_ha'))}</td>"
             f"<td>{fmt(metric(comparison, 'Sweden', crop, 'xgboost', 'mae_pct_mean'), 1)}%</td>"
             "</tr>"
         )
@@ -72,7 +79,6 @@ def main() -> None:
             f"<td>{CROP_LABEL[crop]}</td>"
             f"<td>{fmt(metric(comparison, 'Denmark', crop, 'last5_ma', 'mae_kg_ha'))}</td>"
             f"<td>{fmt(metric(comparison, 'Denmark', crop, 'xgboost', 'mae_kg_ha'))}</td>"
-            f"<td>{fmt(metric(comparison, 'Denmark', crop, 'xgboost', 'rmse_kg_ha'))}</td>"
             f"<td>{fmt(metric(comparison, 'Denmark', crop, 'xgboost', 'mae_pct_mean'), 1)}%</td>"
             "</tr>"
         )
@@ -84,9 +90,6 @@ def main() -> None:
             "<tr>"
             f"<td>{CROP_LABEL.get(rec.crop, rec.crop)}</td>"
             f"<td>{fmt(rec.actual_mean)}</td>"
-            f"<td>{fmt(rec.xgb_mean)}</td>"
-            f"<td>{fmt(rec.q10_mean)}</td>"
-            f"<td>{fmt(rec.last5_mean)}</td>"
             f"<td>{fmt(rec.xgb_mae)}</td>"
             f"<td>{fmt(rec.coverage_80, 2)}</td>"
             "</tr>"
@@ -100,8 +103,42 @@ def main() -> None:
             f"<td>{CROP_LABEL[rec.crop]}</td>"
             f"<td>{fmt(rec.original_xgb_mae)}</td>"
             f"<td>{fmt(rec.upgraded_xgb_mae)}</td>"
-            f"<td>{fmt(rec.upgraded_q10_mae)}</td>"
             f"<td>{improved}</td>"
+            "</tr>"
+        )
+
+    fin_html = []
+    for country, crop in [
+        ("Sweden", "winter_wheat"),
+        ("Sweden", "spring_barley"),
+        ("Sweden", "oats"),
+        ("Denmark", "winter_wheat"),
+        ("Denmark", "spring_barley"),
+        ("Denmark", "oats"),
+    ]:
+        rec = fin_row(fin_2018, country, crop)
+        if rec is None:
+            continue
+        unit = rec.currency
+        fin_html.append(
+            "<tr>"
+            f"<td>{country[:2]} {CROP_LABEL[crop]}</td>"
+            f"<td>{fmt(rec.price_per_100kg, 2)} {unit}/100 kg</td>"
+            f"<td>{fmt(rec.actual_revenue_at_risk_per_ha_local_mean)} {unit}/ha</td>"
+            f"<td>{fmt(rec.actual_revenue_at_risk_per_ha_eur_mean)} EUR/ha</td>"
+            f"<td>{fmt(rec.actual_portfolio_revenue_at_risk_local / 1e6, 1)} m {unit}</td>"
+            "</tr>"
+        )
+
+    scen_html = []
+    for rec in fin_2050.itertuples(index=False):
+        scen_html.append(
+            "<tr>"
+            f"<td>{CROP_LABEL[rec.crop]} {rec.scenario}</td>"
+            f"<td>{fmt(rec.yield_shock_kg_ha_mean)}</td>"
+            f"<td>{fmt(rec.revenue_change_per_ha_sek_mean)} SEK/ha</td>"
+            f"<td>{fmt(rec.revenue_at_risk_per_ha_sek_mean)} SEK/ha</td>"
+            f"<td>{fmt(rec.portfolio_revenue_change_sek / 1e6, 1)} m SEK</td>"
             "</tr>"
         )
 
@@ -110,6 +147,10 @@ def main() -> None:
         row = original[(original.crop == crop) & (original.model == "xgboost")]
         if not row.empty:
             orig_bits.append(f"{CROP_LABEL[crop]} {fmt(float(row.mae_kg_ha.iloc[0]))}")
+
+    se_wheat_price = prices[(prices.country == "Sweden") & (prices.crop == "winter_wheat") & (prices.year == 2018)].iloc[0]
+    dk_wheat_price = prices[(prices.country == "Denmark") & (prices.crop == "winter_wheat") & (prices.year == 2018)].iloc[0]
+    se_wheat_2025 = prices[(prices.country == "Sweden") & (prices.crop == "winter_wheat") & (prices.year == 2025)].iloc[0]
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -130,29 +171,30 @@ def main() -> None:
       display: flex; justify-content: space-between; align-items: flex-end;
       border-bottom: 3px solid #1f6f4a; padding-bottom: 6px; margin-bottom: 8px;
     }}
-    h1 {{ font-size: 17px; margin: 0; color: #14532d; }}
-    .sub {{ font-size: 10px; color: #44403c; margin-top: 2px; }}
-    .meta {{ font-size: 9.5px; text-align: right; color: #57534e; }}
-    h2 {{ font-size: 11px; margin: 0 0 3px; color: #14532d; }}
-    p, li {{ font-size: 9.2px; line-height: 1.28; margin: 0 0 3px; }}
+    h1 {{ font-size: 16px; margin: 0; color: #14532d; }}
+    .sub {{ font-size: 9.5px; color: #44403c; margin-top: 2px; }}
+    .meta {{ font-size: 9px; text-align: right; color: #57534e; }}
+    h2 {{ font-size: 10.5px; margin: 0 0 3px; color: #14532d; }}
+    p, li {{ font-size: 8.7px; line-height: 1.26; margin: 0 0 3px; }}
     .grid {{ display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; }}
-    .card {{ border: 1px solid #d6d3d1; border-radius: 6px; padding: 7px 8px; }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 8.4px; }}
-    th, td {{ border-bottom: 1px solid #e7e5e4; padding: 2px 4px; text-align: right; }}
+    .grid3 {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }}
+    .card {{ border: 1px solid #d6d3d1; border-radius: 6px; padding: 6px 7px; }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 8px; }}
+    th, td {{ border-bottom: 1px solid #e7e5e4; padding: 1.5px 3px; text-align: right; }}
     th:first-child, td:first-child {{ text-align: left; }}
     th {{ color: #44403c; font-weight: 600; }}
-    img {{ width: 100%; height: 42mm; object-fit: contain; display: block; background: #fff; }}
-    .figs {{ display: grid; grid-template-columns: 1.1fr 1fr 0.95fr; gap: 6px; margin-top: 6px; }}
-    .caption {{ font-size: 8.1px; color: #57534e; margin-top: 1px; }}
-    footer {{ margin-top: 4px; font-size: 7.6px; color: #57534e; line-height: 1.25; }}
+    img {{ width: 100%; height: 34mm; object-fit: contain; display: block; background: #fff; }}
+    .figs {{ display: grid; grid-template-columns: 1.05fr 1fr 0.95fr; gap: 6px; margin-top: 6px; }}
+    .caption {{ font-size: 7.7px; color: #57534e; margin-top: 1px; }}
+    footer {{ margin-top: 4px; font-size: 7.3px; color: #57534e; line-height: 1.25; }}
   </style>
 </head>
 <body>
   <div class="page">
     <header>
       <div>
-        <h1>Nordic crop yields from official statistics and weather</h1>
-        <div class="sub">Sweden SCB + SMHI, Denmark DST + DMI · drought features, quantile intervals, extra crops · Upasana Sen</div>
+        <h1>Nordic crop yields, drought risk, and revenue-at-risk</h1>
+        <div class="sub">Sweden SCB + SMHI, Denmark DST + DMI · drought features, quantile intervals, CSRD/TCFD financial layer · Upasana Sen</div>
       </div>
       <div class="meta">
         Official data only<br/>
@@ -166,71 +208,95 @@ def main() -> None:
         <h2>Executive summary</h2>
         <p>
           The original Swedish three-cereal models remain reproducible
-          (XGBoost MAE kg/ha: {'; '.join(orig_bits)}). The upgrade adds ERA5-Land
-          soil moisture, a training-standardised SPEI-3 water-balance index,
-          crop-calendar flowering heat and dry-spell windows, SoilGrids clay and
-          organic carbon, and SCB winter rape, table potatoes and sugar beet
-          only where those crops are recorded.
+          (XGBoost MAE kg/ha: {'; '.join(orig_bits)}). The upgrade adds drought
+          features, extra SCB crops, quantile intervals and a Denmark benchmark.
+          Yield shocks are then valued with official settlement prices:
+          Jordbruksverket JO1001 for Sweden and Statistics Denmark LPRIS31/LPRIS32
+          for Denmark. 2018 winter wheat prices used here are
+          {fmt(se_wheat_price.price_per_100kg, 2)} SEK/100 kg
+          ({se_wheat_price["product"]}, {int(se_wheat_price["year"])}) and
+          {fmt(dk_wheat_price.price_per_100kg, 2)} DKK/100 kg
+          ({dk_wheat_price["product"]}, {int(dk_wheat_price["year"])}).
         </p>
         <p>
-          Denmark uses Statistics Denmark HST77/HST88/GROV88 regional yields and
-          DMI quality-controlled daily weather. Regional Danish harvests begin in
-          2006, so the out-of-time split is train ≤ 2016, test 2017–2025.
-          Quantile models give 10th–90th percentile intervals for tail shocks.
+          2050s financial scenarios stay Sweden-only and use constant 2025 prices,
+          including winter wheat at {fmt(se_wheat_2025.price_per_100kg, 2)} SEK/100 kg.
+          No Danish 2050 regional RCP ensemble was retrieved. EUR figures use the
+          Riksbank SEK/EUR daily mean and the Danmarks Nationalbank annual DKK/EUR rate.
         </p>
       </div>
       <div class="card">
         <h2>Sweden out-of-time MAE, 2005–2025 (kg/ha)</h2>
         <table>
           <thead>
-            <tr><th>Crop</th><th>Last-5 MA</th><th>XGBoost</th><th>RMSE</th><th>MAE % of mean</th></tr>
+            <tr><th>Crop</th><th>Last-5 MA</th><th>XGBoost</th><th>MAE % of mean</th></tr>
           </thead>
           <tbody>
             {''.join(se_rows)}
           </tbody>
         </table>
-        <p class="caption">All figures are computed from <code>outputs/model_comparison.csv</code> after the pipeline run.</p>
+        <p class="caption">All figures are computed from committed pipeline outputs.</p>
       </div>
     </div>
 
     <div class="figs">
       <div>
         <img src="figures/drought_2018_upgrade.png" alt="2018 drought upgrade"/>
-        <div class="caption">2018: actual vs upgraded XGBoost vs lower quantile. Ablation vs the original models is in the table below.</div>
+        <div class="caption">2018: actual vs upgraded XGBoost vs lower quantile.</div>
       </div>
       <div>
-        <img src="figures/nordic_model_comparison.png" alt="Nordic MAE"/>
-        <div class="caption">Upgraded XGBoost MAE as a percent of each crop’s test-period mean yield, so cereals and root crops can be compared.</div>
+        <img src="figures/revenue_at_risk_2018_sweden.png" alt="2018 revenue at risk"/>
+        <div class="caption">Sweden 2018 revenue-at-risk per hectare at official 2018 prices.</div>
       </div>
       <div>
-        <img src="figures/shap_summary.png" alt="SHAP"/>
-        <div class="caption">Original three-cereal SHAP summary from the reproduced baseline models. Upgraded SHAP values are in shap_importance.csv.</div>
+        <img src="figures/revenue_change_2050_sweden.png" alt="2050 revenue change"/>
+        <div class="caption">Sweden 2050s climate-only revenue change at constant 2025 prices.</div>
       </div>
     </div>
 
-    <div class="grid" style="margin-top:6px;">
+    <div class="grid3" style="margin-top:6px;">
       <div class="card">
         <h2>2018 drought backtest, Sweden</h2>
         <table>
           <thead>
-            <tr><th>Crop</th><th>Actual</th><th>XGB</th><th>Q10</th><th>Last-5</th><th>XGB MAE</th><th>80% cover</th></tr>
+            <tr><th>Crop</th><th>Actual</th><th>XGB MAE</th><th>80% cover</th></tr>
           </thead>
           <tbody>
             {''.join(drought_html)}
           </tbody>
         </table>
-      </div>
-      <div class="card">
-        <h2>Did drought features improve 2018?</h2>
-        <table>
+        <table style="margin-top:4px;">
           <thead>
-            <tr><th>Crop</th><th>Original XGB MAE</th><th>Upgrade MAE</th><th>Q10 MAE</th><th>MAE improved?</th></tr>
+            <tr><th>Crop</th><th>Original MAE</th><th>Upgrade MAE</th><th>Improved?</th></tr>
           </thead>
           <tbody>
             {''.join(abl_html)}
           </tbody>
         </table>
-        <p class="caption">Improvement is reported from the actual backtest, including cases where the upgrade does not help.</p>
+      </div>
+      <div class="card">
+        <h2>2018 realised revenue-at-risk</h2>
+        <table>
+          <thead>
+            <tr><th>Crop</th><th>Price</th><th>RaR / ha</th><th>EUR / ha</th><th>Portfolio RaR</th></tr>
+          </thead>
+          <tbody>
+            {''.join(fin_html)}
+          </tbody>
+        </table>
+        <p class="caption">Shock = official 2018 yield minus last-five-year baseline. Portfolio uses official harvested area. Prices: JO1001 2018 and LPRIS31 2018.</p>
+      </div>
+      <div class="card">
+        <h2>Sweden 2050s, constant 2025 prices</h2>
+        <table>
+          <thead>
+            <tr><th>Crop / scenario</th><th>Yield shock</th><th>Revenue change</th><th>RaR / ha</th><th>Portfolio</th></tr>
+          </thead>
+          <tbody>
+            {''.join(scen_html)}
+          </tbody>
+        </table>
+        <p class="caption">Climate-only SMHI RCP scenarios for the original three cereals. Winter wheat yield rises on average; oats and spring barley fall. Denmark 2050 financial scenarios are omitted.</p>
       </div>
     </div>
 
@@ -239,7 +305,7 @@ def main() -> None:
         <h2>Denmark out-of-time MAE, 2017–2025 (kg/ha)</h2>
         <table>
           <thead>
-            <tr><th>Crop</th><th>Last-5 MA</th><th>XGBoost</th><th>RMSE</th><th>MAE % of mean</th></tr>
+            <tr><th>Crop</th><th>Last-5 MA</th><th>XGBoost</th><th>MAE % of mean</th></tr>
           </thead>
           <tbody>
             {''.join(dk_rows)}
@@ -250,18 +316,16 @@ def main() -> None:
         <h2>Coverage, sources, limitations</h2>
         <p>
           Sweden yields: SCB SkordarL2. Weather: SMHI, ERA5-Land only for documented gaps.
-          Soil moisture: ERA5-Land. Soil: SoilGrids 2.0. Denmark yields: DST, hkg/ha × 100.
-          Denmark weather: DMI climateData daily mean temperature and precipitation.
-          HST77 oats include mixed grains; winter rape ends in 2014, so Denmark uses rapeseed total.
-          Regional HST88 2026 values were unpublished at fetch time. County/region averages,
-          no irrigation or variety effects, 2050s scenarios remain Sweden-only SMHI RCP runs
-          from the original models.
+          Denmark yields: DST. Prices: Jordbruksverket JO1001; DST LPRIS31 (2018) and LPRIS32 (2025).
+          FX: Riksbank SEKEURPMI; DNVALA annual average. National average prices, not farm-gate contracts.
+          2050 values are constant-price translations, not price forecasts. Quantile intervals under-cover.
+          County/region averages, no irrigation or variety effects. 2050s scenarios remain Sweden-only.
         </p>
       </div>
     </div>
     <footer>
-      Sources: {provenance.get("yield_source")} · SMHI · {ext["soil_moisture"]["source"]} · SoilGrids · DST StatBank · DMI climateData.
-      Reproduce: pip install -r requirements.txt; python scripts/fetch_real_data.py; python scripts/pipeline.py; python scripts/make_case_study.py.
+      Sources: {provenance.get("yield_source")} · SMHI · {ext["soil_moisture"]["source"]} · SoilGrids · DST StatBank · DMI climateData · Jordbruksverket JO1001 · DST LPRIS31/LPRIS32 · Riksbank · DNVALA.
+      Reproduce: pip install -r requirements.txt; python scripts/fetch_prices.py; python scripts/financial_risk.py; python scripts/make_case_study.py; streamlit run app.py.
     </footer>
   </div>
 </body>

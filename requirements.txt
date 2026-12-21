@@ -8,3 +8,5 @@ shap==0.46.0
 requests==2.32.3
 scipy==1.14.1
 pillow==10.4.0
+streamlit==1.41.1
+pyarrow==17.0.0
